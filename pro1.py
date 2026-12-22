@@ -4,18 +4,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, r2_score
+from sklearn.metrics import accuracy_score,r2_score
 
 st.header("MACHINE LEARNING")
-df = pd.read_csv("student_marks.csv")
+df = pd.read_csv("/home/madhesh-velayudham/ML PROJECT/student_marks.csv")
 
 st.sidebar.title("V MADHESH")
 st.sidebar.header("Machine Learning")
 st.sidebar.write(" - Machine learning is a way of teaching a computer. The model learns from past data instead of being given step by step instructions.")
-st.sidebar.header("Linear Regression")
-st.sidebar.write(" - Linear regression predicts a number from the relation between input and output.")
-st.sidebar.header("Logistic Regression")
-st.sidebar.write(" - Logistic regression predicts a category by calculating a probability between 0 and 1, like Pass or Fail.")
+
+
 
 st.title("Student Marks Prediction")
 choose = st.selectbox("Select Regression Model:", ["Linear Regression", "Logistic Regression"])
@@ -24,10 +22,10 @@ st.write("Chosen Type:", choose)
 
 x = df[['study_hours', 'attendance_percent', 'previous_exam']]
 
-
-# ---------------- LINEAR REGRESSION ----------------
 if choose == "Linear Regression":
     y = df["final_marks"]
+    st.sidebar.header("Linear Regression")
+    st.sidebar.write(" - Linear regression predicts a number from the relation between input and output.")
 
     x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
 
@@ -35,7 +33,7 @@ if choose == "Linear Regression":
     model.fit(x_train, y_train)
     y_pred = model.predict(x_test)
 
-    st.write("R2 score:", round(r2_score(y_test, y_pred), 3))
+    st.write("R2 score:", round(r2_score(y_test, y_pred), 3)*100)
 
     fig, ax = plt.subplots(figsize=(12, 8))
 
@@ -65,9 +63,10 @@ if choose == "Linear Regression":
     plt.close(fig)
 
 
-# ---------------- LOGISTIC REGRESSION ----------------
 elif choose == "Logistic Regression":
-    df["result"] = (df["final_marks"] >= 40).astype(int)   # 1 = Pass, 0 = Fail
+    st.sidebar.header("Logistic Regression")
+    st.sidebar.write(" - Logistic regression predicts a category by calculating a probability between 0 and 1, like Pass or Fail.")
+    df["result"] = (df["final_marks"] >= 40).astype(int)
     y = df["result"]
 
     x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
@@ -91,10 +90,10 @@ elif choose == "Logistic Regression":
         st.write("Fail count =", pred_fail, "Prediction")
         st.write("Pass count =", pred_pass, "Prediction")
 
-        ax.bar([-0.2, 0.8], [actual_fail, actual_pass], width=0.4, label="Actual")
-        ax.bar([0.2, 1.2], [pred_fail, pred_pass], width=0.4, label="Prediction")
-        ax.set_xticks([0, 1])
-        ax.set_xticklabels(["Fail", "Pass"])
+        ax.bar([-0.2,0.8], [actual_fail, actual_pass], width=0.4, label="Actual")
+        ax.bar([0.2,1.2], [pred_fail, pred_pass], width=0.4, label="Prediction")
+        ax.set_xticks([0,1])
+        ax.set_xticklabels(["Fail","Pass"])
         ax.set_title("Pass / Fail Count")
 
     elif chart == "Scatter Plot":
