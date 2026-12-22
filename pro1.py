@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, r2_score
 
 st.header("MACHINE LEARNING")
-df = pd.read_csv("/home/madhesh-velayudham/ML PROJECT/student_marks.csv")
+df = pd.read_csv("student_marks.csv")
 
 st.sidebar.title("V MADHESH")
 st.sidebar.header("Machine Learning")
