@@ -7,8 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score,r2_score
 
 st.header("MACHINE LEARNING")
-df = pd.read_csv("/home/madhesh-velayudham/ML PROJECT/student_marks.csv")
-
+df = pd.read_csv("student_marks.csv")
 st.sidebar.title("V MADHESH")
 st.sidebar.header("Machine Learning")
 st.sidebar.write(" - Machine learning is a way of teaching a computer. The model learns from past data instead of being given step by step instructions.")
